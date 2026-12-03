@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sherlock Holmes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fog: #E4E7E0; --paper: #F2F3EE; --ink: #1E2A2E; --bottle: #2E4A3E;
+    --brass: #9A7A36; --pencil: #6B7073; --rule: #CDD2C9; --error: #8A2F2A;
+    --serif: "Libre Caslon Text", Georgia, serif;
+    --sans: "Alegreya Sans", "Segoe UI", system-ui, sans-serif;
+    --measure: 36rem; --speaker: 6.5rem; --margin: 14rem;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --fog: #182023; --paper: #1F292C; --ink: #E2E0D5; --bottle: #7FB39A;
+      --brass: #D2AE66; --pencil: #99A09B; --rule: #2F3B3E; --error: #E08A82; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --fog: #182023; --paper: #1F292C; --ink: #E2E0D5; --bottle: #7FB39A;
+    --brass: #D2AE66; --pencil: #99A09B; --rule: #2F3B3E; --error: #E08A82; color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--fog); color: var(--ink);
+    font: 400 1.0625rem/1.55 var(--sans);
+    display: grid; grid-template-rows: auto 1fr auto;
+  }
+  :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 2px; }
+
+  header {
+    padding: 1.5rem 1rem 1rem; border-bottom: 1px solid var(--rule);
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  }
+  .title h1 { margin: 0; font: 700 2rem/1.1 var(--serif); letter-spacing: -0.01em; }
+  .title p { margin: 0.25rem 0 0; color: var(--pencil); font-size: 0.95rem; }
+  .controls { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .controls button, .controls label {
+    font: 500 0.9rem/1 var(--sans); color: var(--ink); background: transparent;
+    border: 1px solid var(--rule); border-radius: 999px; padding: 0.5rem 0.85rem; cursor: pointer;
+  }
+  .controls label { display: inline-flex; align-items: center; gap: 0.45rem; }
+  .controls input { accent-color: var(--bottle); margin: 0; }
+  .controls select {
+    font: 500 0.9rem/1 var(--sans); color: var(--ink); background: var(--paper);
+    border: 0; padding: 0.1rem 0.2rem; cursor: pointer;
+  }
+  .controls button:hover, .controls label:hover { border-color: var(--pencil); }
+
+  main { overflow-y: auto; scroll-behavior: smooth; }
+  #log { max-width: calc(var(--speaker) + var(--measure) + var(--margin) + 4rem); margin: 0 auto; padding: 1.5rem 1rem 2rem; }
+  .turn {
+    display: grid; grid-template-columns: var(--speaker) minmax(0, var(--measure)) var(--margin);
+    column-gap: 1.25rem; padding: 0.9rem 0;
+  }
+  .speaker {
+    font: 400 0.95rem/1.75 var(--serif); font-variant: small-caps; letter-spacing: 0.04em;
+    color: var(--pencil); text-align: right;
+  }
+  .turn.user .speaker { color: var(--bottle); }
+  .text { min-width: 0; }
+  .turn.user .text { font-family: var(--sans); color: var(--bottle); font-size: 1.05rem; }
+  .turn.holmes .text { font: 400 1.12rem/1.7 var(--serif); }
+  .action { font-style: italic; color: var(--bottle); }
+  .action::before { content: "("; } .action::after { content: ")"; }
+  .speech { white-space: pre-wrap; }
+  .notes { display: none; }
+  body.show-thoughts .notes { display: block; }
+  .note {
+    margin: 0 0 0.6rem; padding-left: 0.75rem; border-left: 1px solid var(--brass);
+    font: italic 400 0.88rem/1.5 var(--serif); color: var(--pencil);
+  }
+  .turn.pending .text::after {
+    content: "…"; color: var(--pencil); animation: breathe 1.4s ease-in-out infinite;
+  }
+  @keyframes breathe { 50% { opacity: 0.25; } }
+  .error { color: var(--error); font: 400 0.95rem/1.5 var(--sans); }
+
+  .scene { max-width: var(--measure); margin: 3rem auto 0; padding: 0 1rem; }
+  .scene p { font: italic 400 1.15rem/1.7 var(--serif); margin: 0 0 1.25rem; }
+  .starters { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+  .starters button {
+    font: 400 1rem/1.4 var(--sans); color: var(--bottle); background: var(--paper);
+    border: 1px solid var(--rule); border-radius: 0.5rem; padding: 0.55rem 0.9rem; cursor: pointer; text-align: left;
+  }
+  .starters button:hover { border-color: var(--bottle); }
+
+  footer { border-top: 1px solid var(--rule); background: var(--paper); padding: 0.75rem 1rem 1rem; }
+  form { max-width: calc(var(--measure) + var(--speaker) + 1.25rem); margin: 0 auto; display: flex; gap: 0.6rem; align-items: flex-end; }
+  textarea {
+    flex: 1; resize: none; min-height: 2.9rem; max-height: 10rem; padding: 0.7rem 0.85rem;
+    font: 400 1.05rem/1.45 var(--sans); color: var(--ink); background: var(--fog);
+    border: 1px solid var(--rule); border-radius: 0.5rem;
+  }
+  textarea::placeholder { color: var(--pencil); }
+  #send {
+    font: 500 1rem/1 var(--sans); color: var(--paper); background: var(--bottle);
+    border: 0; border-radius: 0.5rem; padding: 0.95rem 1.2rem; cursor: pointer;
+  }
+  #send:disabled { opacity: 0.5; cursor: default; }
+  #status { max-width: calc(var(--measure) + var(--speaker) + 1.25rem); margin: 0.5rem auto 0; color: var(--pencil); font-size: 0.88rem; min-height: 1.3em; }
+
+  @media (max-width: 62rem) {
+    .turn { grid-template-columns: var(--speaker) minmax(0, 1fr); }
+    .notes { grid-column: 2; margin-top: 0.6rem; }
+  }
+  @media (max-width: 40rem) {
+    header { padding-top: 1rem; }
+    .title h1 { font-size: 1.6rem; }
+    .turn { grid-template-columns: minmax(0, 1fr); }
+    .speaker { text-align: left; line-height: 1.4; }
+    .notes { grid-column: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    main { scroll-behavior: auto; }
+    .turn.pending .text::after { animation: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">
+    <h1>Sherlock Holmes</h1>
+    <p id="mode-note">A fine-tuned language model playing the detective of 221B Baker Street.</p>
+  </div>
+  <div class="controls">
+    <label><input type="checkbox" id="thoughts"> Show his thoughts</label>
+    <label class="mode">Model
+      <select id="mode">
+        <option value="final">Final model + prompt</option>
+        <option value="base">Base model + prompt</option>
+      </select>
+    </label>
+    <button type="button" id="theme" aria-label="Switch between light and dark">Dark</button>
+    <button type="button" id="reset">New conversation</button>
+  </div>
+</header>
+
+<main id="main">
+  <div class="scene" id="scene">
+    <p>The sitting-room at 221B Baker Street. Holmes stands at the window, watching the street below. He does not turn as you come in.</p>
+    <div class="starters">
+      <button type="button">Mr. Holmes, I have a case for you.</button>
+      <button type="button">What can you deduce about me?</button>
+      <button type="button">How do you pass the hours when there is no case?</button>
+    </div>
+  </div>
+  <div id="log" role="log" aria-live="polite" aria-label="Conversation"></div>
+</main>
+
+<footer>
+  <form id="form">
+    <label for="input" class="visually-hidden" style="position:absolute;left:-9999px">Your message</label>
+    <textarea id="input" rows="1" placeholder="Say something to Holmes" autocomplete="off"></textarea>
+    <button id="send" type="submit">Send</button>
+  </form>
+  <div id="status" role="status"></div>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const log = $("log"), input = $("input"), send = $("send"), statusEl = $("status"), main = $("main");
+let history = [];
+let busy = false;
+
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+};
+
+function applyTheme(t) {
+  if (t) document.documentElement.dataset.theme = t;
+  const dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  $("theme").textContent = dark ? "Light" : "Dark";
+}
+applyTheme(store.get("theme"));
+$("theme").addEventListener("click", () => {
+  const dark = $("theme").textContent === "Dark";
+  const t = dark ? "dark" : "light";
+  store.set("theme", t); applyTheme(t);
+});
+
+const MODE_NOTES = {
+  final: "The fine-tuned model, with its short Holmes system prompt.",
+  base: "The untrained base model (Qwen3.5-4B) with the same Holmes prompt, for comparison.",
+};
+function warm() { fetch("/api/warm", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mode: $("mode").value }) }).catch(() => {}); }
+function showMode() { $("mode-note").textContent = MODE_NOTES[$("mode").value]; }
+const urlMode = new URLSearchParams(location.search).get("mode");
+if (MODE_NOTES[urlMode]) $("mode").value = urlMode;
+else if (MODE_NOTES[store.get("mode")]) $("mode").value = store.get("mode");
+showMode();
+$("mode").addEventListener("change", () => {
+  store.set("mode", $("mode").value); showMode();
+  const u = new URL(location.href); u.searchParams.set("mode", $("mode").value); window.history.replaceState(null, "", u);
+  if (!busy) { history = []; log.replaceChildren(); $("scene").hidden = false; }
+  statusEl.textContent = "Switched model. A new conversation has started; the first reply may take a minute while it loads.";
+  warm();
+});
+$("thoughts").checked = store.get("thoughts") === "1";
+document.body.classList.toggle("show-thoughts", $("thoughts").checked);
+$("thoughts").addEventListener("change", (e) => {
+  document.body.classList.toggle("show-thoughts", e.target.checked);
+  store.set("thoughts", e.target.checked ? "1" : "0");
+});
+
+function parseReply(raw) {
+  let t = raw.replace(/<think>[\s\S]*?(<\/think>|$)/g, "")
+             .replace(/^\s*(?:(?:Mr\.?\s+)?(?:Sherlock\s+)?Holmes|Character)\s*:\s*/i, "");
+  t = t.replace(/<\/?[a-z_]*$/i, "");
+  const parts = [], re = /<(role_thinking|role_action)>([\s\S]*?)(?:<\/\1>|$)/g;
+  let last = 0, m;
+  while ((m = re.exec(t))) {
+    if (m.index > last) parts.push({ type: "speech", text: t.slice(last, m.index) });
+    parts.push({ type: m[1] === "role_thinking" ? "thought" : "action", text: m[2].trim() });
+    last = re.lastIndex;
+  }
+  if (last < t.length) parts.push({ type: "speech", text: t.slice(last) });
+  return parts.filter((p) => p.text.trim());
+}
+
+function el(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function addTurn(who) {
+  $("scene").hidden = true;
+  const turn = el("div", `turn ${who}`);
+  turn.append(el("div", "speaker", who === "user" ? "You" : "Holmes"), el("div", "text"), el("aside", "notes"));
+  turn.querySelector(".notes").setAttribute("aria-label", "Holmes's private thoughts");
+  log.append(turn);
+  return turn;
+}
+
+function renderHolmes(turn, raw) {
+  const text = turn.querySelector(".text"), notes = turn.querySelector(".notes");
+  text.replaceChildren(); notes.replaceChildren();
+  for (const p of parseReply(raw)) {
+    if (p.type === "thought") notes.append(el("p", "note", p.text));
+    else if (p.type === "action") text.append(el("em", "action", p.text), document.createTextNode(" "));
+    else text.append(el("span", "speech", p.text.replace(/^\s+/, "")));
+  }
+}
+
+function nearBottom() { return main.scrollHeight - main.scrollTop - main.clientHeight < 120; }
+function toBottom() { main.scrollTop = main.scrollHeight; }
+
+async function ask(message) {
+  if (busy || !message.trim()) return;
+  busy = true; send.disabled = true;
+  history.push({ role: "user", content: message.trim() });
+  addTurn("user").querySelector(".text").textContent = message.trim();
+  const turn = addTurn("holmes"); turn.classList.add("pending");
+  toBottom();
+  const slow = setTimeout(() => {
+    statusEl.textContent = "Sending for Holmes. The first reply after a pause takes about a minute while the model starts.";
+  }, 2500);
+
+  let raw = "";
+  try {
+    const res = await fetch("/api/chat", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ messages: history, mode: $("mode").value }),
+    });
+    if (!res.ok || !res.body) throw new Error(`The server answered ${res.status}.`);
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      const events = buf.split("\n\n"); buf = events.pop();
+      for (const ev of events) {
+        if (!ev.startsWith("data: ")) continue;
+        const msg = JSON.parse(ev.slice(6));
+        if (msg.error) throw new Error(msg.error);
+        if (msg.delta) {
+          clearTimeout(slow); statusEl.textContent = "";
+          const stick = nearBottom();
+          raw += msg.delta; turn.classList.remove("pending"); renderHolmes(turn, raw);
+          if (stick) toBottom();
+        }
+      }
+    }
+    if (!raw.trim()) throw new Error("Holmes gave no reply. Send your message again.");
+    history.push({ role: "assistant", content: raw });
+  } catch (err) {
+    turn.classList.remove("pending");
+    turn.querySelector(".text").replaceChildren(el("p", "error", `${err.message} Check that web/server.py is running and the Modal app is deployed.`));
+    history.pop();
+  } finally {
+    clearTimeout(slow); statusEl.textContent = "";
+    busy = false; send.disabled = false; input.focus();
+  }
+}
+
+$("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const m = input.value; input.value = ""; input.style.height = "";
+  ask(m);
+});
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); }
+});
+input.addEventListener("input", () => {
+  input.style.height = ""; input.style.height = Math.min(input.scrollHeight, 160) + "px";
+});
+document.querySelectorAll(".starters button").forEach((b) => b.addEventListener("click", () => ask(b.textContent)));
+$("reset").addEventListener("click", () => {
+  if (busy) return;
+  history = []; log.replaceChildren(); $("scene").hidden = false; input.focus();
+});
+
+warm();
+input.focus();
+</script>
+</body>
+</html>

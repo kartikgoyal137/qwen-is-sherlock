@@ -1,0 +1,25 @@
+{
+  "a": "smoke",
+  "b": "canon_reference",
+  "judge": "ChengyuDu0123/HER-RM-32B",
+  "overall": {
+    "n": 1,
+    "a_win_rate": 1.0,
+    "tie_rate": 0.0,
+    "a_loss_rate": 0.0,
+    "a_mean_score": 1.0,
+    "order_consistency": 1.0,
+    "parse_errors": 0
+  },
+  "categories": {
+    "canon_scene": {
+      "n": 1,
+      "a_win_rate": 1.0,
+      "tie_rate": 0.0,
+      "a_loss_rate": 0.0,
+      "a_mean_score": 1.0,
+      "order_consistency": 1.0,
+      "parse_errors": 0
+    }
+  }
+}

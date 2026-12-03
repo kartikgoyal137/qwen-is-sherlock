@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+data/raw/
+data/processed/holmes_watson/records.jsonl
+data/processed/stage2/pairs_raw.jsonl
+data/processed/stage2/prompt_writer_raw.jsonl
+data/processed/stage3/reflections_raw.jsonl
+data/processed/stage3/self_chat_raw.jsonl
+data/processed/stage4/pool.jsonl
+data/processed/stage4/base_replies.jsonl
+eval/results/**/judgments.jsonl

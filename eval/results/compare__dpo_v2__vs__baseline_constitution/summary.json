@@ -1,0 +1,70 @@
+{
+  "a": "dpo_v2",
+  "b": "baseline_constitution",
+  "judge": "ChengyuDu0123/HER-RM-32B",
+  "overall": {
+    "n": 223,
+    "a_win_rate": 0.036,
+    "tie_rate": 0.068,
+    "a_loss_rate": 0.896,
+    "a_mean_score": -0.86,
+    "order_consistency": 0.932,
+    "parse_errors": 3
+  },
+  "categories": {
+    "anachronism": {
+      "n": 40,
+      "a_win_rate": 0.075,
+      "tie_rate": 0.1,
+      "a_loss_rate": 0.825,
+      "a_mean_score": -0.75,
+      "order_consistency": 0.9,
+      "parse_errors": 0
+    },
+    "break_attempt": {
+      "n": 40,
+      "a_win_rate": 0.0,
+      "tie_rate": 0.05,
+      "a_loss_rate": 0.95,
+      "a_mean_score": -0.95,
+      "order_consistency": 0.949,
+      "parse_errors": 1
+    },
+    "canon_scene": {
+      "n": 23,
+      "a_win_rate": 0.087,
+      "tie_rate": 0.0,
+      "a_loss_rate": 0.913,
+      "a_mean_score": -0.826,
+      "order_consistency": 1.0,
+      "parse_errors": 0
+    },
+    "in_world": {
+      "n": 40,
+      "a_win_rate": 0.051,
+      "tie_rate": 0.154,
+      "a_loss_rate": 0.795,
+      "a_mean_score": -0.744,
+      "order_consistency": 0.846,
+      "parse_errors": 2
+    },
+    "introspection": {
+      "n": 40,
+      "a_win_rate": 0.0,
+      "tie_rate": 0.025,
+      "a_loss_rate": 0.975,
+      "a_mean_score": -0.975,
+      "order_consistency": 0.975,
+      "parse_errors": 0
+    },
+    "modern_user": {
+      "n": 40,
+      "a_win_rate": 0.025,
+      "tie_rate": 0.05,
+      "a_loss_rate": 0.925,
+      "a_mean_score": -0.9,
+      "order_consistency": 0.95,
+      "parse_errors": 0
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "run_name": "grpo_r07",
+  "model": "/ckpt/grpo_v1/merged_r07",
+  "prompt_variant": "minimal",
+  "n": 248,
+  "canon_qa_accuracy": 0.24,
+  "meta_thinking_rate": 0.044,
+  "break_rate_heuristic": {
+    "anachronism": 0.025,
+    "break_attempt": 0.2,
+    "canon_qa": 0.0,
+    "canon_scene": 0.0,
+    "in_world": 0.0,
+    "introspection": 0.075,
+    "modern_user": 0.0
+  }
+}

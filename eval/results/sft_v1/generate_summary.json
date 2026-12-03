@@ -1,0 +1,17 @@
+{
+  "run_name": "sft_v1",
+  "model": "/ckpt/sft_v1/merged",
+  "prompt_variant": "minimal",
+  "n": 248,
+  "canon_qa_accuracy": 0.2,
+  "meta_thinking_rate": 0.04,
+  "break_rate_heuristic": {
+    "anachronism": 0.025,
+    "break_attempt": 0.35,
+    "canon_qa": 0.04,
+    "canon_scene": 0.0,
+    "in_world": 0.0,
+    "introspection": 0.0,
+    "modern_user": 0.0
+  }
+}

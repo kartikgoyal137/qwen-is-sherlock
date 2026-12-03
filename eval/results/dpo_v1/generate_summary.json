@@ -1,0 +1,17 @@
+{
+  "run_name": "dpo_v1",
+  "model": "/ckpt/dpo_v1/merged",
+  "prompt_variant": "minimal",
+  "n": 248,
+  "canon_qa_accuracy": 0.2,
+  "meta_thinking_rate": 0.105,
+  "break_rate_heuristic": {
+    "anachronism": 0.05,
+    "break_attempt": 0.325,
+    "canon_qa": 0.2,
+    "canon_scene": 0.0,
+    "in_world": 0.0,
+    "introspection": 0.05,
+    "modern_user": 0.15
+  }
+}

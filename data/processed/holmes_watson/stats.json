@@ -1,0 +1,42 @@
+{
+  "records_scanned": 29081,
+  "records_kept": 190,
+  "conversations_with_either": 166,
+  "conversations_with_both": 114,
+  "speaker_name_variants": {
+    "Sherlock Holmes": {
+      "lines": 878,
+      "spoken_words": 20856
+    },
+    "Dr. John Watson": {
+      "lines": 248,
+      "spoken_words": 2533
+    },
+    "Dr. Watson": {
+      "lines": 197,
+      "spoken_words": 2162
+    },
+    "John Watson": {
+      "lines": 43,
+      "spoken_words": 517
+    },
+    "Major John Hamish Watson": {
+      "lines": 7,
+      "spoken_words": 38
+    },
+    "Mycroft Holmes": {
+      "lines": 2,
+      "spoken_words": 56
+    }
+  },
+  "lines_by_book": {
+    "The_Complete_Sherlock_Holmes | holmes": 611,
+    "The_Complete_Sherlock_Holmes | watson": 336,
+    "The_Adventures_of_Sherlock_Holmes_(Sherlock_Holmes,_#3) | holmes": 133,
+    "The_Hound_of_the_Baskervilles_(Sherlock_Holmes,_#5) | watson": 82,
+    "The_Hound_of_the_Baskervilles_(Sherlock_Holmes,_#5) | holmes": 80,
+    "A_Study_in_Scarlet_(Sherlock_Holmes,_#1) | holmes": 56,
+    "The_Adventures_of_Sherlock_Holmes_(Sherlock_Holmes,_#3) | watson": 46,
+    "A_Study_in_Scarlet_(Sherlock_Holmes,_#1) | watson": 31
+  }
+}

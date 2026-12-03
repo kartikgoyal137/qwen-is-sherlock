@@ -1,0 +1,85 @@
+{
+  "scenes_in": 190,
+  "scenes_kept": 180,
+  "scenes_dropped_as_duplicates": 10,
+  "holmes": {
+    "train_samples": 121,
+    "train_lines": 691,
+    "train_spoken_words": 17140,
+    "test_samples": 23,
+    "test_lines": 152,
+    "test_spoken_words": 4340
+  },
+  "watson": {
+    "train_samples": 97,
+    "train_lines": 375,
+    "train_spoken_words": 4504,
+    "test_samples": 23,
+    "test_lines": 88,
+    "test_spoken_words": 809
+  },
+  "pair_eval_scenes": 19,
+  "test_chapters": [
+    "A Break in the Chain",
+    "A Retrospection",
+    "Adventure IX. The Greek Interpreter",
+    "His Last Bow",
+    "None",
+    "Sherlock Holmes Gives a Demonstration",
+    "THE ADVENTURE OF BLACK PETER",
+    "THE ADVENTURE OF THE ENGINEER'S THUMB",
+    "THE ADVENTURE OF THE SECOND STAIN",
+    "THE AVENGING ANGELS",
+    "THE MAN WITH THE TWISTED LIP",
+    "The Conclusion",
+    "The Great Agra Treasure",
+    "The Hound of the Baskervilles",
+    "The Man with the Twisted Lip",
+    "The Problem",
+    "The Reigate Puzzle",
+    "The Stapletons of Merripit House",
+    "The Valley of Fear"
+  ],
+  "dropped": [
+    {
+      "id": "A_Study_in_Scarlet_(Sherlock_Holmes,_#1)_The Conclusion_4_0",
+      "duplicate_of": "The_Complete_Sherlock_Holmes_The Conclusion_7_0"
+    },
+    {
+      "id": "The_Complete_Sherlock_Holmes_Mr. Sherlock Holmes_18_0",
+      "duplicate_of": "The_Hound_of_the_Baskervilles_(Sherlock_Holmes,_#5)_Mr. Sherlock Holmes_0_0"
+    },
+    {
+      "id": "The_Adventures_of_Sherlock_Holmes_(Sherlock_Holmes,_#3)_THE ADVENTURE OF THE COPPER BEECHES_16_0",
+      "duplicate_of": "The_Complete_Sherlock_Holmes_The Adventure of the Copper Beeches_63_0"
+    },
+    {
+      "id": "The_Hound_of_the_Baskervilles_(Sherlock_Holmes,_#5)_The Man on the Tor_9_0",
+      "duplicate_of": "The_Complete_Sherlock_Holmes_The Man on the Tor_27_0"
+    },
+    {
+      "id": "The_Complete_Sherlock_Holmes_LIGHT IN THE DARKNESS_0_0",
+      "duplicate_of": "A_Study_in_Scarlet_(Sherlock_Holmes,_#1)_LIGHT IN THE DARKNESS_9_0"
+    },
+    {
+      "id": "The_Complete_Sherlock_Holmes_The Five Orange Pips_51_0",
+      "duplicate_of": "The_Adventures_of_Sherlock_Holmes_(Sherlock_Holmes,_#3)_THE FIVE ORANGE PIPS_5_0"
+    },
+    {
+      "id": "The_Adventures_of_Sherlock_Holmes_(Sherlock_Holmes,_#3)_A SCANDAL IN BOHEMIA_0_0",
+      "duplicate_of": "The_Complete_Sherlock_Holmes_ADVENTURE I: A SCANDAL IN BOHEMIA_48_0"
+    },
+    {
+      "id": "The_Complete_Sherlock_Holmes_A CONTINUATION OF THE REMINISCENCES OF JOHN WATSON, M.D._5_0",
+      "duplicate_of": "A_Study_in_Scarlet_(Sherlock_Holmes,_#1)_A CONTINUATION OF THE REMINISCENCES OF JOHN WATSON, M.D._13_0"
+    },
+    {
+      "id": "The_Hound_of_the_Baskervilles_(Sherlock_Holmes,_#5)_Baskerville Hall_5_1",
+      "duplicate_of": "The_Complete_Sherlock_Holmes_Baskerville Hall_23_0"
+    },
+    {
+      "id": "The_Complete_Sherlock_Holmes_JOHN FERRIER TALKS WITH THE PROPHET_4_0",
+      "duplicate_of": "A_Study_in_Scarlet_(Sherlock_Holmes,_#1)_A FLIGHT FOR LIFE_3_0"
+    }
+  ]
+}

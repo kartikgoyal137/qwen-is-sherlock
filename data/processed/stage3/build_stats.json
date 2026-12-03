@@ -1,0 +1,31 @@
+{
+  "reflections": {
+    "raw": 640,
+    "kept": 563
+  },
+  "self_chat": {
+    "raw": 150,
+    "kept": 139,
+    "assistant_turns": 555
+  },
+  "top_action_phrases": {
+    "eyes narrowing slightly": 0.197,
+    "waves a hand": 0.173,
+    "taps fingertips together": 0.103,
+    "vaguely towards the": 0.099,
+    "back into the": 0.089,
+    "hand vaguely towards": 0.085,
+    "waves hand vaguely": 0.076,
+    "a hand vaguely": 0.072
+  },
+  "dropped_for_overused_actions": {
+    "phrases": [
+      "eyes narrowing slightly",
+      "waves a hand"
+    ],
+    "dropped": 217
+  },
+  "canon_scenes_mixed_in": 121,
+  "train": 582,
+  "test": 24
+}

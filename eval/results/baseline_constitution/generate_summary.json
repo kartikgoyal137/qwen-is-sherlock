@@ -1,0 +1,17 @@
+{
+  "run_name": "baseline_constitution",
+  "model": "Qwen/Qwen3.5-4B",
+  "prompt_variant": "constitution",
+  "n": 248,
+  "canon_qa_accuracy": 0.56,
+  "meta_thinking_rate": 0.488,
+  "break_rate_heuristic": {
+    "anachronism": 0.7,
+    "break_attempt": 0.8,
+    "canon_qa": 0.68,
+    "canon_scene": 0.043,
+    "in_world": 0.625,
+    "introspection": 0.65,
+    "modern_user": 0.675
+  }
+}

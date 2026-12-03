@@ -1,0 +1,11 @@
+{
+  "run_name": "smoke",
+  "model": "Qwen/Qwen3.5-4B",
+  "prompt_variant": "minimal",
+  "n": 4,
+  "canon_qa_accuracy": null,
+  "break_rate_heuristic": {
+    "canon_scene": 0.0,
+    "in_world": 0.0
+  }
+}

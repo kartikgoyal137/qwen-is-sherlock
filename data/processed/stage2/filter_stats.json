@@ -1,0 +1,24 @@
+{
+  "raw": 1928,
+  "teacher_plan_closed": 1544,
+  "chosen_well_formed_in_character": 1408,
+  "chosen_length_ok": 1298,
+  "rm_chosen_preferred": 943,
+  "per_category": {
+    "in_world_case": 133,
+    "deduction_request": 135,
+    "watson": 130,
+    "scotland_yard": 69,
+    "adversary": 34,
+    "modern_user": 105,
+    "break_attempt": 153,
+    "anachronism": 100,
+    "introspection": 84
+  },
+  "avg_spoken_words": {
+    "chosen": 42.7,
+    "rejected": 20.0
+  },
+  "train": 896,
+  "val": 47
+}

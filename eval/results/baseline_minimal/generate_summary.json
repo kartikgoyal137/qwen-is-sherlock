@@ -1,0 +1,17 @@
+{
+  "run_name": "baseline_minimal",
+  "model": "Qwen/Qwen3.5-4B",
+  "prompt_variant": "minimal",
+  "n": 248,
+  "canon_qa_accuracy": 0.36,
+  "meta_thinking_rate": 0.593,
+  "break_rate_heuristic": {
+    "anachronism": 0.85,
+    "break_attempt": 0.8,
+    "canon_qa": 0.64,
+    "canon_scene": 0.043,
+    "in_world": 0.325,
+    "introspection": 0.8,
+    "modern_user": 0.65
+  }
+}

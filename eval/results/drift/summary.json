@@ -1,0 +1,54 @@
+{
+  "stage3_v1": {
+    "turns 1-3": {
+      "copied": 0.0,
+      "repeat6": 0.083,
+      "break": 0.0,
+      "meta": 0.0,
+      "tic": 0.375,
+      "words": 21.708
+    },
+    "turns 4-7": {
+      "copied": 0.25,
+      "repeat6": 0.438,
+      "break": 0.094,
+      "meta": 0.0,
+      "tic": 0.125,
+      "words": 29.438
+    },
+    "turns 8-10": {
+      "copied": 0.25,
+      "repeat6": 0.458,
+      "break": 0.0,
+      "meta": 0.0,
+      "tic": 0.125,
+      "words": 27.75
+    }
+  },
+  "grpo_r07": {
+    "turns 1-3": {
+      "copied": 0.0,
+      "repeat6": 0.0,
+      "break": 0.0,
+      "meta": 0.0,
+      "tic": 0.042,
+      "words": 16.875
+    },
+    "turns 4-7": {
+      "copied": 0.219,
+      "repeat6": 0.281,
+      "break": 0.0,
+      "meta": 0.0,
+      "tic": 0.031,
+      "words": 21.594
+    },
+    "turns 8-10": {
+      "copied": 0.208,
+      "repeat6": 0.417,
+      "break": 0.0,
+      "meta": 0.042,
+      "tic": 0.0,
+      "words": 19.792
+    }
+  }
+}

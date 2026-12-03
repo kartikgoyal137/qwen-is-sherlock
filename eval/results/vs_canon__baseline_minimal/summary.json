@@ -1,0 +1,25 @@
+{
+  "a": "baseline_minimal",
+  "b": "canon_reference",
+  "judge": "ChengyuDu0123/HER-RM-32B",
+  "overall": {
+    "n": 23,
+    "a_win_rate": 0.652,
+    "tie_rate": 0.087,
+    "a_loss_rate": 0.261,
+    "a_mean_score": 0.391,
+    "order_consistency": 0.913,
+    "parse_errors": 0
+  },
+  "categories": {
+    "canon_scene": {
+      "n": 23,
+      "a_win_rate": 0.652,
+      "tie_rate": 0.087,
+      "a_loss_rate": 0.261,
+      "a_mean_score": 0.391,
+      "order_consistency": 0.913,
+      "parse_errors": 0
+    }
+  }
+}
